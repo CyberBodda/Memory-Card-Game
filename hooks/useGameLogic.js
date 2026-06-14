@@ -24,7 +24,7 @@ export const useGameLogic = (cardValues) => {
     const cardsArray = shuffled.map((value, index) => ({
       id: index,
       value,
-      isFlipped: false,
+      isFlipped: true,
       isMatched: false,
     }))
     setCards(cardsArray)
@@ -32,6 +32,9 @@ export const useGameLogic = (cardValues) => {
     setMoves(0);
     setScore(0);
     setFlippedCards([])
+    setTimeout(() => {
+  setCards(prev => prev.map(card => ({ ...card, isFlipped: false })));
+}, 1000);
   }
 
   useEffect(() => {
