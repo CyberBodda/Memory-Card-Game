@@ -1,13 +1,20 @@
-
-
-export const Card = ({card, onClick}) => {
-    return (
-        <div className={`card ${card.isFlipped ? "flipped" : ""} ${
-            card.isMatched ? "matched" : ""
-        }`}
-        onClick={() => onClick(card) }>
-            <div className="card-back">{card.value}</div>
-            <div className="card-front">?</div>
-        </div>
-    )
+export const Card = ({ card, onClick }) => {
+  const label = card.isFlipped || card.isMatched ? `Tile ${card.value}` : "Hidden tile"
+  return (
+    <button
+      type="button"
+      className={`card ${card.isFlipped ? "flipped" : ""} ${
+        card.isMatched ? "matched" : ""
+      }`}
+      onClick={() => onClick(card)}
+      aria-label={card.isMatched ? `${label}, matched` : label}
+    >
+      <span className="card-inner">
+        <span className="card-face card-back" aria-hidden="true" />
+        <span className="card-face card-front" aria-hidden="true">
+          {card.value}
+        </span>
+      </span>
+    </button>
+  )
 }

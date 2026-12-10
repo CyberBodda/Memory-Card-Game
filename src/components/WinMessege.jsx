@@ -1,10 +1,14 @@
-
-
-export const WinMessege = ({ moves} ) => {
-    return (
-        <div className="win-messege">
-            <h2>Congratulations</h2>
-            <p>You completed the game in {moves} moves!</p>
-        </div>
-    )
+export const WinMessege = ({ moves, best, onReset }) => {
+  const isBest = best === moves
+  return (
+    <div className="win-message" role="status">
+      <h2>All pairs found</h2>
+      <p>
+        {moves} moves{isBest ? ", your best yet." : `. Your best is ${best}.`}
+      </p>
+      <button type="button" className="reset-btn" onClick={onReset}>
+        Play again
+      </button>
+    </div>
+  )
 }

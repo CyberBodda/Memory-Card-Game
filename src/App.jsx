@@ -4,8 +4,8 @@ import { WinMessege } from "./components/WinMessege"
 import { useGameLogic } from "../hooks/useGameLogic"
 
 const cardValue = [
-  "🍜", "🦊", "🍥", "🌀", "🧌", "🪙", "🍄‍🟫", "🐦‍🔥",
-  "🍜", "🦊", "🍥", "🌀", "🧌", "🪙", "🍄‍🟫", "🐦‍🔥",
+  "🍜", "🦊", "🍥", "🌀", "👹", "🎴", "🍙", "🐉",
+  "🍜", "🦊", "🍥", "🌀", "👹", "🎴", "🍙", "🐉",
 ]
 
 function App() {
@@ -13,25 +13,35 @@ function App() {
     cards,
     score,
     moves,
+    best,
+    isPeeking,
+    totalPairs,
     handleCardClick,
     initializeGame,
     isGameComplete,
   } = useGameLogic(cardValue)
 
   return (
-    <div className="app">
-      <GameHeader score={score} moves={moves} onReset={initializeGame} />
-      {isGameComplete && <WinMessege moves={moves} />}
-      <div className="cards-grid">
-        {cards.map((card) => (
-          <Card
-            key={card.id} 
-            card={card}
-            onClick={handleCardClick}
-          />
-        ))}
+    <main className="app">
+      <GameHeader
+        score={score}
+        totalPairs={totalPairs}
+        moves={moves}
+        best={best}
+        isPeeking={isPeeking}
+        onReset={initializeGame}
+      />
+      <div className="board">
+        {isGameComplete && (
+          <WinMessege moves={moves} best={best} onReset={initializeGame} />
+        )}
+        <div className="cards-grid" role="group" aria-label="Memory tiles">
+          {cards.map((card) => (
+            <Card key={card.id} card={card} onClick={handleCardClick} />
+          ))}
+        </div>
       </div>
-    </div>
+    </main>
   )
 }
 
